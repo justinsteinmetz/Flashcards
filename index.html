@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Grade 2 Cafeteria Flashcards</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        text-align: center;
+        width: 90%;
+        max-width: 500px;
+    }
+
+    .card {
+        background: #222;
+        border-radius: 20px;
+        padding: 40px;
+        font-size: 28px;
+        cursor: pointer;
+        min-height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        background: #333;
+    }
+
+    .controls {
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        margin: 5px;
+        cursor: pointer;
+    }
+
+    .next { background: #4CAF50; color: white; }
+    .reset { background: #f44336; color: white; }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card" onclick="flipCard()" id="card">
+        Click to start
+    </div>
+
+    <div class="controls">
+        <button class="next" onclick="nextCard()">Next</button>
+        <button class="reset" onclick="reset()">Reset</button>
+    </div>
+</div>
+
+<script>
+const flashcards = [
+    ["What food can you see?", "Pizza, bananas, juice…"],
+    ["Who is getting food?", "The children"],
+    ["Where is the juice?", "On the right"],
+    ["What fruit can you find?", "Bananas, oranges…"],
+    ["Which food do you like?", "I like ___"],
+    ["Do you like bananas or apples?", "I like ___"],
+    ["Do you want juice or milk?", "I want ___"],
+    ["Which food looks yummy?", "___ looks yummy"],
+    ["What do you eat at school?", "I eat ___"],
+    ["Do you eat at school or at home?", "At ___"],
+    ["What is your favourite lunch?", "My favourite is ___"],
+    ["Do you drink juice or water?", "I drink ___"],
+    ["Who do you sit with?", "I sit with ___"],
+    ["Is this cafeteria big or small?", "Big / small"],
+    ["Is the food healthy?", "Yes / No"],
+    ["Are the children happy?", "Yes, they are"],
+    ["What would you choose?", "I choose ___"]
+];
+
+let current = 0;
+let showingQuestion = true;
+
+function showCard() {
+    document.getElementById("card").innerText = flashcards[current][0];
+    showingQuestion = true;
+}
+
+function flipCard() {
+    if (showingQuestion) {
+        document.getElementById("card").innerText = flashcards[current][1];
+    } else {
+        document.getElementById("card").innerText = flashcards[current][0];
+    }
+    showingQuestion = !showingQuestion;
+}
+
+function nextCard() {
+    current = (current + 1) % flashcards.length;
+    showCard();
+}
+
+function reset() {
+    current = 0;
+    showCard();
+}
+
+showCard();
+</script>
+
+</body>
+</html>
